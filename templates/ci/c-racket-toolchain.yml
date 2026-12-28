@@ -1,0 +1,39 @@
+# CI for a C project built with a Racket tool (the Anvil pattern).
+#
+# The only build entry point is a Racket program; CI never calls make, cmake,
+# a shell script or Python. Replace the tool path and the QEMU packages with
+# the project's own.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Install toolchain, QEMU and Racket
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-arm-none-eabi qemu-system-arm racket
+
+      - name: Build and run the smoke test
+        run: racket tools/build.rkt test
+
+      - name: Warnings are errors
+        # The build tool compiles with -Wall -Wextra -Werror; a warning fails
+        # the step above. This step documents that contract for readers.
+        run: grep -- '-Werror' tools/build.rkt

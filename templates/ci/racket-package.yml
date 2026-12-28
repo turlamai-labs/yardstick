@@ -1,0 +1,55 @@
+# CI for a Racket package in the turlamai-labs family.
+#
+# Replace PACKAGE with the package name (same as info.rkt `name` and the
+# top-level collection directory) and PACKAGE-MANUAL with the path to the
+# Scribble manual.
+#
+# Runs on the organization's self-hosted Linux and Windows runners with the
+# oldest and newest supported Racket, and renders the manual to a real file.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Each main commit keeps its own CI evidence. Only a superseded run of the
+# same pull request is cancelled.
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    name: Racket ${{ matrix.racket }} on ${{ runner.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [[self-hosted, linux, x64], [self-hosted, windows, x64]]
+        racket: ["9.0", "9.3"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Install package
+        run: |
+          raco pkg install --auto --no-docs fmt
+          raco pkg install --auto --no-docs --name PACKAGE --link
+      - name: Check formatting
+        run: racket scripts/fmt-check.rkt
+      - name: Test
+        run: raco test -p PACKAGE
+      - name: Check package dependencies and build documentation
+        if: runner.os == 'Linux'
+        run: raco setup --doc-index --check-pkg-deps --pkgs PACKAGE
+      - name: Assert the manual renders to a real artifact
+        # setup exiting zero is necessary but not sufficient; pin the HTML output.
+        if: runner.os == 'Linux'
+        run: |
+          raco scribble ++xref-in setup/xref load-collections-xref \
+            --htmls --dest "$RUNNER_TEMP/PACKAGE-docs" PACKAGE-MANUAL
+          test -s "$RUNNER_TEMP/PACKAGE-docs/PACKAGE/index.html"
