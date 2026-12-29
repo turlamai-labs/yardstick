@@ -36,7 +36,7 @@ question.
 |---|---|---|
 | Documentation standard | Applied by Anvil, Rosetta, Ledger | Older repositories are aligned on their next change |
 | Code standard | The Racket rules match Lemma and Jose; the C rules match Anvil | No lint tool beyond `raco fmt` |
-| CI templates | The Racket template is the Lemma workflow generalised | Runners are the organization's self-hosted ones |
+| CI templates | The Racket template is the Lemma workflow generalised | GitHub's hosted runners only; public repositories never use self-hosted ones |
 
 ## Direction
 

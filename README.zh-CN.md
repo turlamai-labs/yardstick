@@ -32,7 +32,7 @@ templates/ci/           Racket 包的 CI，以及由 Racket 工具构建的 C �
 |---|---|---|
 | 文档规范 | Anvil、Rosetta、Ledger 已应用 | 较早的仓库在下次改动时对齐 |
 | 代码规范 | Racket 规则与 Lemma、Jose 一致；C 规则与 Anvil 一致 | 除 `raco fmt` 外没有 lint 工具 |
-| CI 模板 | Racket 模板是 Lemma 工作流的泛化 | 运行器是组织的自托管机器 |
+| CI 模板 | Racket 模板是 Lemma 工作流的泛化 | 只用 GitHub 托管运行器，公开仓不用自托管 |
 
 ## 方向
 

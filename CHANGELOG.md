@@ -5,6 +5,12 @@ All notable changes to Yardstick are recorded here. The format is based on
 
 ## [Unreleased]
 
+### Changed
+
+- The Racket CI template runs on GitHub's hosted runners (Linux, macOS,
+  Windows) with `setup-racket`; public repositories never use self-hosted
+  runners.
+
 ### Added
 
 - Documentation standard: required files, README shape, manual and commit
