@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-kit-id="yardstick">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yardstick — 家族仓库的规范与模板</title>
+    <meta name="description" content="Yardstick 是 turlamai-labs 家族每个仓库据以衡量的规范与模板：一个仓库必须带哪些文件、每份文件回答什么问题，Racket 与 C 怎么写，以及让新仓库看起来和其余仓库一致的 CI、ADR 与 README 模板。">
+    <link rel="canonical" href="https://yardstick.jrtx.site/">
+    <meta name="theme-color" content="#D97757">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Yardstick">
+    <meta property="og:title" content="Yardstick — 家族仓库的规范与模板">
+    <meta property="og:description" content="Yardstick 是 turlamai-labs 家族每个仓库据以衡量的规范与模板：一个仓库必须带哪些文件、每份文件回答什么问题，Racket 与 C 怎么写，以及让新仓库看起来和其余仓库一致的 CI、ADR 与 README 模板。">
+    <meta property="og:url" content="https://yardstick.jrtx.site/">
+    <meta name="twitter:card" content="summary">
+
+    <!-- Theme pre-paint: apply before the stylesheet paints, no flash. -->
+    <script>
+        (function () {
+            var t;
+            try { t = localStorage.getItem('yardstick-theme'); } catch (e) { }
+            if (t !== 'dark' && t !== 'light') {
+                t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            document.documentElement.dataset.theme = t;
+        })();
+    </script>
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="family.css">
+    <link rel="stylesheet" href="site.css">
+    <link rel="preload" href="fonts/newsreader-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="family.js" defer></script>
+</head>
+
+<body>
+    <header class="kit-nav">
+        <div class="kit-container kit-nav-inner">
+            <a class="kit-brand" href="/">
+                <svg class="kit-brand-mark" viewBox="0 0 24 24" fill="var(--kit-accent)"><rect width="24" height="24" rx="6" /></svg>
+                <span data-i18n="nav.brand">Yardstick</span>
+            </a>
+            <nav class="kit-nav-links">
+                <a href="#why" data-i18n="nav.why">为什么</a>
+                <a href="#how" data-i18n="nav.how">里面有什么</a>
+                <a href="#status" data-i18n="nav.status">现状</a>
+                <a href="#start" data-i18n="nav.start">开始</a>
+                <a href="https://github.com/turlamai-labs/yardstick" data-i18n="nav.github">GitHub</a>
+            </nav>
+            <div class="kit-nav-actions">
+                <div class="kit-lang">
+                    <button class="kit-lang-btn" type="button" aria-haspopup="true" aria-expanded="false">
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.2" /><path d="M1.8 8h12.4M8 1.8c-4.6 4-4.6 8.4 0 12.4 4.6-4 4.6-8.4 0-12.4z" /></svg>
+                        <span class="kit-lang-current">简体中文</span>
+                    </button>
+                    <ul class="kit-lang-menu">
+                        <li><button type="button" data-kit-lang="zh">简体中文</button></li>
+                        <li><button type="button" data-kit-lang="en">English</button></li>
+                    </ul>
+                </div>
+                <button class="kit-icon-btn kit-theme-toggle" type="button" aria-pressed="false" aria-label="Theme">
+                    <svg class="kit-icon-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="4" /><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M16 4l-1.4 1.4M5.4 14.6L4 16" /></svg>
+                    <svg class="kit-icon-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z" /></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <style>
+        html[data-theme="light"] .kit-icon-moon { display: none; }
+        html[data-theme="dark"] .kit-icon-sun { display: none; }
+    </style>
+
+    <main>
+        <section class="kit-hero">
+            <div class="kit-container">
+                <span class="kit-eyebrow" data-i18n="hero.eyebrow">可核对的标准 · 每一节回答一个问题，而不是供模仿的散文</span>
+                <h1><span data-i18n="hero.h1">一把量得出、也对得上的尺子。</span></h1>
+                <p class="kit-lead" data-i18n="hero.lead">Yardstick 是 turlamai-labs 家族每个仓库据以衡量的规范与模板：一个仓库必须带哪些文件、每份文件回答什么问题，Racket 与 C 怎么写，以及让新仓库看起来和其余仓库一致的 CI、ADR 与 README 模板。</p>
+                <div class="kit-btn-row">
+                    <a class="kit-btn kit-btn--primary" href="https://github.com/turlamai-labs/yardstick"><span data-i18n="hero.cta">查看 GitHub</span></a>
+                    <a class="kit-btn kit-btn--secondary" href="#start" data-i18n="hero.cta2">如何开始</a>
+                </div>
+                <p class="kit-hero-meta"><span class="kit-badge" data-i18n="hero.badge">可用 · 文档与代码标准、模板已就位</span></p>
+            </div>
+        </section>
+
+        <section class="kit-section" id="why">
+            <div class="kit-container">
+                <span class="kit-kicker" data-i18n="why.kicker">为什么</span>
+                <h2 class="kit-h2" data-i18n="why.title">标准要能核对，不靠问作者。</h2>
+                <p class="kit-lead" data-i18n="why.lead">决定是否采用之前，需要知道的几件事。</p>
+                <div class="kit-grid kit-grid--2" style="margin-top: 44px;">
+            <div class="kit-card">
+                <h3 data-i18n="why.c1.title">以问题为准</h3>
+                <p data-i18n="why.c1.body">每个模板写明它的一节回答什么问题，而不是要模仿的散文；一个仓库对齐了，当每份文件都存在并回答了它的问题。</p>
+            </div>
+            <div class="kit-card">
+                <h3 data-i18n="why.c2.title">一份仓库清单</h3>
+                <p data-i18n="why.c2.body">docs/documentation.md 列出每个仓库必须有的文件和各自回答的问题，新仓库按它逐项核对。</p>
+            </div>
+            <div class="kit-card">
+                <h3 data-i18n="why.c3.title">一套代码标准</h3>
+                <p data-i18n="why.c3.body">Racket 规则与 Lemma、Jose 一致，C 规则与 Anvil 一致；除 raco fmt 外没有别的 lint 工具。</p>
+            </div>
+            <div class="kit-card">
+                <h3 data-i18n="why.c4.title">只用托管运行器</h3>
+                <p data-i18n="why.c4.body">公开仓库的 CI 只用 GitHub 托管运行器；Racket 的 CI 模板由 Lemma 的工作流泛化而来。</p>
+            </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="kit-section kit-section--alt" id="how">
+            <div class="kit-container">
+                <span class="kit-kicker" data-i18n="how.kicker">里面有什么</span>
+                <h2 class="kit-h2" data-i18n="how.title">一份文档标准，一份代码标准，一套模板。</h2>
+                <p class="kit-lead" data-i18n="how.lead">下面是仓库里的文件。</p>
+        <div class="terminal">
+            <div class="terminal-bar"><i></i><i></i><i></i><span>sh</span></div>
+<pre><code>docs/documentation.md   which files every repository has and what each answers
+docs/code.md            how Racket and C are written in the family
+templates/README.md     README shape: status line, evidence, scope table, direction
+templates/AGENTS.md     the agent contract every repository carries
+templates/CONTRIBUTING.md, SECURITY.md, CHANGELOG.md, HISTORY.md
+templates/adr/          the ADR template
+templates/ci/           CI for a Racket package and for a C project built by a Racket tool</code></pre>
+        </div>
+            </div>
+        </section>
+
+        <section class="kit-section" id="status">
+            <div class="kit-container">
+                <span class="kit-kicker" data-i18n="status.kicker">现状</span>
+                <h2 class="kit-h2" data-i18n="status.title">现在有什么，边界在哪</h2>
+                <div class="kit-grid kit-grid--2" style="margin-top: 44px;">
+                    <div class="kit-card">
+                        <h3 data-i18n="status.done.title">已完成</h3>
+                        <p data-i18n="status.done.body">文档与代码标准、README、AGENTS、CONTRIBUTING、SECURITY、CHANGELOG、HISTORY、ADR 与 CI 模板都已就位；Anvil、Rosetta 和 Ledger 按它维护。</p>
+                    </div>
+                    <div class="kit-card">
+                        <h3 data-i18n="status.next.title">边界</h3>
+                        <p data-i18n="status.next.body">较旧的仓库在下次改动时对齐；除 raco fmt 外没有 lint 工具。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="kit-section kit-section--alt" id="start">
+            <div class="kit-container">
+                <span class="kit-kicker" data-i18n="start.kicker">开始</span>
+                <h2 class="kit-h2" data-i18n="start.title">三步对齐一个仓库。</h2>
+                <p class="kit-lead" data-i18n="start.note">直接使用，不需要安装。</p>
+                <div class="kit-steps" style="margin-top: 44px;">
+                <div class="kit-step">
+                    <h3 data-i18n="start.s1.title">复制模板</h3>
+                    <p data-i18n="start.s1.body">把 templates/ 复制到新仓库，把 PACKAGE 换成仓库名，删掉不适用的行。</p>
+                </div>
+                <div class="kit-step">
+                    <h3 data-i18n="start.s2.title">对照清单</h3>
+                    <p data-i18n="start.s2.body">按 docs/documentation.md 逐个文件核对，每份文件回答它的问题。</p>
+                </div>
+                <div class="kit-step">
+                    <h3 data-i18n="start.s3.title">对齐旧仓库</h3>
+                    <p data-i18n="start.s3.body">在仓库下次改动时按同一清单对齐，不单独开一轮。</p>
+                </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="kit-footer">
+        <div class="kit-container">
+            <div class="kit-footer-grid">
+                <div>
+                    <a class="kit-brand" href="/">
+                        <svg class="kit-brand-mark" viewBox="0 0 24 24" fill="var(--kit-accent)"><rect width="24" height="24" rx="6" /></svg>
+                        <span data-i18n="nav.brand">Yardstick</span>
+                    </a>
+                    <p class="kit-footer-tagline" data-i18n="footer.tagline">家族仓库据以衡量的规范与模板。</p>
+                </div>
+                <div>
+                    <h4 data-i18n="footer.product">产品</h4>
+                    <ul>
+                        <li><a href="#why" data-i18n="nav.why">为什么</a></li>
+                        <li><a href="#how" data-i18n="nav.how">里面有什么</a></li>
+                        <li><a href="https://github.com/turlamai-labs/yardstick/releases" data-i18n="footer.releases">版本发布</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 data-i18n="footer.family">家族</h4>
+                    <ul>
+                        <li><a href="https://jrtx.site/" data-i18n="footer.portal">全部产品</a></li>
+                        <li><a href="https://anvil.jrtx.site/">Anvil</a></li>
+                        <li><a href="https://rosetta.jrtx.site/">Rosetta</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 data-i18n="footer.legal">条款</h4>
+                    <ul>
+                        <li><a href="https://github.com/turlamai-labs/yardstick/blob/main/LICENSE" data-i18n="footer.license">许可协议</a></li>
+                        <li><a href="https://github.com/turlamai-labs/yardstick" data-i18n="nav.github">GitHub</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="kit-footer-bottom">
+                <span data-i18n="footer.copyright">© 2026 turlamai · 本地优先，隐私默认。</span>
+                <span class="kit-mono">site-kit v1.3.4</span>
+            </div>
+        </div>
+    </footer>
+
+    <script type="application/json" id="kit-i18n">{
+  "zh": {
+    "nav.brand": "Yardstick",
+    "nav.why": "为什么",
+    "nav.how": "里面有什么",
+    "nav.status": "现状",
+    "nav.start": "开始",
+    "nav.github": "GitHub",
+    "hero.eyebrow": "可核对的标准 · 每一节回答一个问题，而不是供模仿的散文",
+    "hero.h1": "一把量得出、也对得上的尺子。",
+    "hero.lead": "Yardstick 是 turlamai-labs 家族每个仓库据以衡量的规范与模板：一个仓库必须带哪些文件、每份文件回答什么问题，Racket 与 C 怎么写，以及让新仓库看起来和其余仓库一致的 CI、ADR 与 README 模板。",
+    "hero.cta": "查看 GitHub",
+    "hero.cta2": "如何开始",
+    "hero.badge": "可用 · 文档与代码标准、模板已就位",
+    "why.kicker": "为什么",
+    "why.title": "标准要能核对，不靠问作者。",
+    "why.lead": "决定是否采用之前，需要知道的几件事。",
+    "why.c1.title": "以问题为准",
+    "why.c1.body": "每个模板写明它的一节回答什么问题，而不是要模仿的散文；一个仓库对齐了，当每份文件都存在并回答了它的问题。",
+    "why.c2.title": "一份仓库清单",
+    "why.c2.body": "docs/documentation.md 列出每个仓库必须有的文件和各自回答的问题，新仓库按它逐项核对。",
+    "why.c3.title": "一套代码标准",
+    "why.c3.body": "Racket 规则与 Lemma、Jose 一致，C 规则与 Anvil 一致；除 raco fmt 外没有别的 lint 工具。",
+    "why.c4.title": "只用托管运行器",
+    "why.c4.body": "公开仓库的 CI 只用 GitHub 托管运行器；Racket 的 CI 模板由 Lemma 的工作流泛化而来。",
+    "how.kicker": "里面有什么",
+    "how.title": "一份文档标准，一份代码标准，一套模板。",
+    "how.lead": "下面是仓库里的文件。",
+    "status.kicker": "现状",
+    "status.title": "现在有什么，边界在哪",
+    "status.done.title": "已完成",
+    "status.done.body": "文档与代码标准、README、AGENTS、CONTRIBUTING、SECURITY、CHANGELOG、HISTORY、ADR 与 CI 模板都已就位；Anvil、Rosetta 和 Ledger 按它维护。",
+    "status.next.title": "边界",
+    "status.next.body": "较旧的仓库在下次改动时对齐；除 raco fmt 外没有 lint 工具。",
+    "start.kicker": "开始",
+    "start.title": "三步对齐一个仓库。",
+    "start.note": "直接使用，不需要安装。",
+    "start.s1.title": "复制模板",
+    "start.s1.body": "把 templates/ 复制到新仓库，把 PACKAGE 换成仓库名，删掉不适用的行。",
+    "start.s2.title": "对照清单",
+    "start.s2.body": "按 docs/documentation.md 逐个文件核对，每份文件回答它的问题。",
+    "start.s3.title": "对齐旧仓库",
+    "start.s3.body": "在仓库下次改动时按同一清单对齐，不单独开一轮。",
+    "footer.tagline": "家族仓库据以衡量的规范与模板。",
+    "footer.product": "产品",
+    "footer.family": "家族",
+    "footer.legal": "条款",
+    "footer.releases": "版本发布",
+    "footer.portal": "全部产品",
+    "footer.license": "许可协议",
+    "footer.copyright": "© 2026 turlamai · 本地优先，隐私默认。"
+  },
+  "en": {
+    "nav.brand": "Yardstick",
+    "nav.why": "Why",
+    "nav.how": "What is here",
+    "nav.status": "Status",
+    "nav.start": "Get started",
+    "nav.github": "GitHub",
+    "hero.eyebrow": "A standard you can check · each section answers a question instead of offering prose to imitate",
+    "hero.h1": "A yardstick that measures, and lines up.",
+    "hero.lead": "Yardstick is the standard and the templates every turlamai-labs repository is measured against: which files a repository must carry and what each one answers, how Racket and C are written, and the CI, ADR and README templates that make a new repository look like the rest.",
+    "hero.cta": "View on GitHub",
+    "hero.cta2": "How to start",
+    "hero.badge": "Usable · the documentation and code standards and the templates are in place",
+    "why.kicker": "Why",
+    "why.title": "A standard you can check without asking the author.",
+    "why.lead": "What you need to know before deciding to adopt it.",
+    "why.c1.title": "Questions, not prose",
+    "why.c1.body": "Each template states the question its section answers rather than prose to imitate; a repository is aligned when every file exists and answers its question.",
+    "why.c2.title": "One repository checklist",
+    "why.c2.body": "docs/documentation.md lists the files every repository must have and what each answers; a new repository checks itself against it.",
+    "why.c3.title": "One code standard",
+    "why.c3.body": "The Racket rules match Lemma and Jose, the C rules match Anvil; there is no lint tool beyond raco fmt.",
+    "why.c4.title": "Hosted runners only",
+    "why.c4.body": "Public repositories run CI on GitHub's hosted runners only; the Racket CI template is the Lemma workflow generalised.",
+    "how.kicker": "What is here",
+    "how.title": "One documentation standard, one code standard, one set of templates.",
+    "how.lead": "These are the files in the repository.",
+    "status.kicker": "Status",
+    "status.title": "What is there, and the limits",
+    "status.done.title": "Done",
+    "status.done.body": "The documentation and code standards and the README, AGENTS, CONTRIBUTING, SECURITY, CHANGELOG, HISTORY, ADR and CI templates are in place; Anvil, Rosetta and Ledger follow them.",
+    "status.next.title": "Limits",
+    "status.next.body": "Older repositories are aligned on their next change. There is no lint tool beyond raco fmt.",
+    "start.kicker": "Get started",
+    "start.title": "Align a repository in three steps.",
+    "start.note": "Use it directly; there is nothing to install.",
+    "start.s1.title": "Copy the templates",
+    "start.s1.body": "Copy templates/ into the new repository, replace PACKAGE with the repository name and delete the lines that do not apply.",
+    "start.s2.title": "Check against the list",
+    "start.s2.body": "Go through docs/documentation.md file by file; each file must answer its question.",
+    "start.s3.title": "Align older repositories",
+    "start.s3.body": "Align a repository on its next change against the same list, without a separate round.",
+    "footer.tagline": "The standards and templates every family repository is measured against.",
+    "footer.product": "Product",
+    "footer.family": "Family",
+    "footer.legal": "Legal",
+    "footer.releases": "Releases",
+    "footer.portal": "All products",
+    "footer.license": "License",
+    "footer.copyright": "© 2026 turlamai · Local-first, private by default."
+  }
+}</script>
+</body>
+
+</html>
